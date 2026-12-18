@@ -35,12 +35,12 @@
                         <span translate>Download Speed</span><i class="fa fa-display-order" ng-class="{'fa-sort-asc fa-order-asc': isSetDisplayOrder('dspeed:asc'), 'fa-sort-desc fa-order-desc': isSetDisplayOrder('dspeed:desc')}"></i>
                     </a>
                 </div>
-                <div class="col-md-2 col-sm-2">
+                <div class="col-md-2 col-sm-2" ng-if="showUploadSpeed">
                     <a ng-click="changeDisplayOrder('uspeed:desc', true)">
                         <span translate>Upload Speed</span><i class="fa fa-display-order" ng-class="{'fa-sort-asc fa-order-asc': isSetDisplayOrder('uspeed:asc'), 'fa-sort-desc fa-order-desc': isSetDisplayOrder('uspeed:desc')}"></i>
                     </a>
                 </div>
-                <div class="col-md-2 col-sm-2">
+                <div class="col-md-2 col-sm-2" ng-if="showShareRatio">
                     <a ng-click="changeDisplayOrder('ratio:desc', true)">
                         <span translate>Share Ratio</span><i class="fa fa-display-order" ng-class="{'fa-sort-asc fa-order-asc': isSetDisplayOrder('ratio:asc'), 'fa-sort-desc fa-order-desc': isSetDisplayOrder('ratio:desc')}"></i>
                     </a>
@@ -92,11 +92,11 @@
                     <span class="task-download-speed"
                           ng-bind="task.status === 'active' ? (task.downloadSpeed | readableVolume) + '/s' : '-'"></span>
                 </div>
-                <div class="col-md-2 col-sm-2 hidden-xs">
+                <div class="col-md-2 col-sm-2 hidden-xs" ng-if="showUploadSpeed">
                     <span class="task-upload-speed"
                           ng-bind="task.status === 'active' ? (task.uploadSpeed | readableVolume) + '/s' : '-'"></span>
                 </div>
-                <div class="col-md-2 col-sm-2 hidden-xs">
+                <div class="col-md-2 col-sm-2 hidden-xs" ng-if="showShareRatio">
                     <span class="task-share-ratio"
                           ng-bind="task.shareRatio | number:2"></span>
                 </div>
